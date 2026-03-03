@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  run:
+    desc: Run application locally
+    cmds:
+      - go run ./cmd/app
+
+  test:
+    desc: Run all tests
+    cmds:
+      - go test ./...
+
+  up:
+    desc: Build and start app and db containers in detached mode
+    cmds:
+      - docker compose up --build -d
+
+  down:
+    desc: Stop containers and remove volumes
+    cmds:
+      - docker compose down -v

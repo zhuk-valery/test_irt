@@ -1,0 +1,163 @@
+basePath: /
+definitions:
+  dto.CreateOrderItem:
+    properties:
+      product_id:
+        type: string
+      quantity:
+        type: integer
+    type: object
+  dto.CreateOrderOutput:
+    properties:
+      orderID:
+        type: string
+    type: object
+  dto.CreateOrderRequest:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.CreateOrderItem'
+        type: array
+    type: object
+  dto.RegisterRequest:
+    properties:
+      age:
+        type: integer
+      firstname:
+        type: string
+      is_married:
+        type: boolean
+      lastname:
+        type: string
+      password:
+        type: string
+    type: object
+  dto.RegisterUserOutput:
+    properties:
+      fullName:
+        type: string
+      id:
+        type: string
+    type: object
+  dto.TokenOutput:
+    properties:
+      accessToken:
+        type: string
+      expiresIn:
+        type: integer
+      tokenType:
+        type: string
+    type: object
+  dto.TokenRequest:
+    properties:
+      grant_type:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Test task for Irteya
+  title: Order Service API
+  version: 1.0.0
+paths:
+  /oauth/token:
+    post:
+      consumes:
+      - application/json
+      description: 'Issues bearer token for valid user credentials. Supported grant_type:
+        password.'
+      parameters:
+      - description: Token request payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.TokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.TokenOutput'
+        "400":
+          description: bad request
+          schema:
+            type: string
+        "401":
+          description: unauthorized
+          schema:
+            type: string
+      summary: Get access token
+      tags:
+      - auth
+  /orders:
+    post:
+      consumes:
+      - application/json
+      description: Creates order with provided items for current authenticated user.
+      parameters:
+      - description: Order payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateOrderRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.CreateOrderOutput'
+        "400":
+          description: bad request
+          schema:
+            type: string
+        "401":
+          description: unauthorized
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Create order
+      tags:
+      - orders
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new user and returns generated user id with full name.
+      parameters:
+      - description: Registration payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.RegisterUserOutput'
+        "400":
+          description: bad request
+          schema:
+            type: string
+      summary: Register user
+      tags:
+      - auth
+schemes:
+- http
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

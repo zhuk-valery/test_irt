@@ -1,0 +1,6 @@
+http_addr: ":8080"
+database_url: "postgres://postgres:postgres@db:5432/app?sslmode=disable"
+jwt_secret: "dev-secret"
+token_ttl: 2h
+sentry_dsn: ""
+migrations_dir: "internal/storage/postgres/migrations"
